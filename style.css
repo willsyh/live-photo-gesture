@@ -2141,38 +2141,14 @@ button.color-changing {
     z-index: 100000;
     overflow: hidden;
     visibility: hidden;
-    transition: visibility 0s linear 0.52s;
 }
 
-.page-curtain.is-closed {
+.page-curtain.is-active {
     visibility: visible;
-    transition-delay: 0s;
 }
 
-.page-curtain-panel {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    /* lipatan kain */
-    background: repeating-linear-gradient(90deg,
-        #a82121 0 14px, #c62f2f 14px 34px, #dc4a45 34px 42px, #c62f2f 42px 56px);
-    transition: transform 0.52s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.page-curtain-left {
-    left: 0;
-    border-right: 3px solid var(--ink);
-    transform: translateX(-101%);
-}
-
-.page-curtain-right {
-    right: 0;
-    border-left: 3px solid var(--ink);
-    transform: translateX(101%);
-}
-
-.page-curtain.is-closed .page-curtain-panel {
+.page-curtain-cloth {
+    z-index: 0; /* aturan canvas global memakai 10, menutupi papan nama */
     transform: none;
 }
 
@@ -2201,7 +2177,7 @@ button.color-changing {
 .page-curtain.is-closed .page-curtain-sign {
     opacity: 1;
     transform: translate(-50%, -50%) rotate(-2deg);
-    transition: opacity 0.2s ease 0.28s, transform 0.24s ease-out 0.28s;
+    transition: opacity 0.2s ease 0.5s, transform 0.24s ease-out 0.5s;
 }
 
 @media (prefers-reduced-motion: reduce) {
