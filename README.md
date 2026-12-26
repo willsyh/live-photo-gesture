@@ -172,6 +172,7 @@ live-photo-gesture/
 ├── index.html          # landing page: pilih salah satu dari tiga mode
 ├── gesture.html        # Photobooth Gesture
 ├── script.js           # deteksi gesture, kamera, album, pemilih bingkai
+├── pose-guide.js       # daftar pose & pemandu pose di bawah kamera
 ├── frames.js           # tema, tata letak, template & cara menggambar bingkai
 ├── page-transition.js  # animasi tirai saat pindah halaman
 ├── idol.html           # Foto Bareng Idol

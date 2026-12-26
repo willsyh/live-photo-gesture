@@ -18,51 +18,18 @@
 
     <div id="onboardingModal" class="modal-overlay">
         <div class="stepper-container">
-            <div class="stepper-content" id="step1">
-                <h2> Selamat Datang!</h2>
-                <p>Siap-siap ya! Website ini pakai AI untuk deteksi gesture tangan dan wajah kamu. Pastikan ruangan cukup terang.</p>
+            <div class="stepper-content">
+                <h2>Foto tanpa pencet tombol</h2>
+                <ol class="intro-steps">
+                    <li><span aria-hidden="true">✋</span>Buka telapak</li>
+                    <li><span aria-hidden="true">✊</span>Kepalkan</li>
+                    <li><span aria-hidden="true">📸</span>Foto jadi</li>
+                </ol>
+                <p>Setelah ini browser minta izin memakai kamera. Tekan <strong>Izinkan</strong> atau <strong>Allow</strong>. Pose lainnya dipandu satu per satu di bawah kamera.</p>
             </div>
-            <div class="stepper-content" id="step2" style="display: none;">
-                <h2> Gesture Tangan</h2>
-                <p>✋ 5 Jari = Normal<br>✌️ 2 Jari = Blur<br>☝️ 1 Jari = Telunjuk<br>✊ Kepal = Lawan<br>🤟 Metal<br>❤️ Sarangheyo</p>
-            </div>
-            <div class="stepper-content" id="step3" style="display: none;">
-                <h2> Ambil Foto</h2>
-                <p>Tunjukkan ✋ lalu ubah ke ✊ untuk ambil foto. Hitung mundur 3-2-1 akan muncul!</p>
-            </div>
-            <div class="stepper-content" id="step4" style="display: none;">
-                <h2>  Ekspresi Wajah</h2>
-                <p>Buka mulut lebar = Mangap 😲<br>Cemberut = Galau 😡<br>Tutup mulut pakai tangan = Rahasia 🤭</p>
-            </div>
-
             <div class="stepper-footer">
-                <button id="btnBack" class="btn-stepper btn-back" style="visibility: hidden;">Kembali</button>
-                <div class="step-indicators">
-                    <span class="dot active"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
-                <button id="btnNext" class="btn-stepper btn-next">Lanjut</button>
+                <button id="btnNext" class="btn-stepper btn-next">Nyalakan kamera</button>
             </div>
-        </div>
-    </div>
-
-    <button id="burgerBtn" class="burger-btn">☰</button>
-
-    <div id="sideMenu" class="side-menu">
-        <button id="closeMenuBtn" class="close-menu">Tutup Menu</button>
-        <div class="menu-list">
-            <div class="menu-item">✋ Normal</div>
-            <div class="menu-item">✌️ Blur Foto</div>
-            <div class="menu-item">☝️ Telunjuk</div>
-            <div class="menu-item">✊ Lawan 🔥</div>
-            <div class="menu-item">🤟 Metal</div>
-            <div class="menu-item">😲 Ngangap</div>
-            <div class="menu-item">😡 Cemberut</div>
-            <div class="menu-item">🤭 Tutup Mulut</div>
-            <div class="menu-item">❤️ Sarangheyo</div>
-            <div class="menu-item">📷 Ambil Foto</div>
         </div>
     </div>
 
@@ -90,6 +57,18 @@
                 <video id="webcam" autoplay playsinline muted></video>
                 <canvas id="outputCanvas" width="640" height="480"></canvas>
             </div>
+            <section id="poseGuide" class="pose-guide" aria-label="Panduan pose">
+                <div class="pose-coach">
+                    <span id="poseEmoji" class="pose-coach-emoji" aria-hidden="true"></span>
+                    <div class="pose-coach-text" aria-live="polite">
+                        <strong id="poseAsk"></strong>
+                        <span id="poseTip"></span>
+                    </div>
+                    <button id="poseSkip" type="button" class="pose-skip">Lewati</button>
+                </div>
+                <div id="poseList" class="pose-list"></div>
+                <p id="poseCount" class="pose-count"></p>
+            </section>
             <div class="status-banner" id="statusText" style="background: #d1fae5;">Menunggu...</div>
             <div class="status-banner" id="emotionStatus">Wajah: Menunggu AI...</div>
         </div>
@@ -200,6 +179,7 @@
     <audio id="audioSarangheyo" src="https://hzrfcxtpmfkbmmfieryd.supabase.co/storage/v1/object/public/audio-assets/sarangheyo.mp3" loop></audio>
 
     <script src="frames.js"></script>
+    <script src="pose-guide.js"></script>
     <script src="script.js"></script>
 
     <footer class="footer">

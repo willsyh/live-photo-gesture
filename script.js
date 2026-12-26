@@ -1,13 +1,5 @@
-let currentStep = 1;
-const totalSteps = 4;
 const onboardingModal = document.getElementById('onboardingModal');
 const btnNext = document.getElementById('btnNext');
-const btnBack = document.getElementById('btnBack');
-const dots = document.querySelectorAll('.dot');
-
-const burgerBtn = document.getElementById('burgerBtn');
-const closeMenuBtn = document.getElementById('closeMenuBtn');
-const sideMenu = document.getElementById('sideMenu');
 
 const videoElement = document.getElementById('webcam');
 const canvasElement = document.getElementById('outputCanvas');
@@ -31,6 +23,7 @@ let handMode = 'normal';
 let faceMode = 'normal';
 let mouthPos = null;
 let handPos = null;
+let palmOpen = false; // keempat jari benar-benar terbuka (handMode 'normal' juga berarti tidak ada tangan)
 let lastParticleTime = 0;
 
 // Debounce - gesture harus stabil beberapa frame
@@ -39,35 +32,7 @@ let handModeCount = 0;
 const HAND_MODE_THRESHOLD = 2;
 let pendingHandMode = 'normal';
 
-function updateStepper() {
-    for (let i = 1; i <= totalSteps; i++) {
-        document.getElementById(`step${i}`).style.display = (i === currentStep) ? 'block' : 'none';
-    }
-    dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index + 1 === currentStep);
-    });
-    btnBack.style.visibility = (currentStep === 1) ? 'hidden' : 'visible';
-    btnNext.innerText = (currentStep === totalSteps) ? 'Mulai Kamera' : 'Lanjut';
-}
-
-btnNext.addEventListener('click', () => {
-    if (currentStep < totalSteps) {
-        currentStep++;
-        updateStepper();
-    } else {
-        startSystem();
-    }
-});
-
-btnBack.addEventListener('click', () => {
-    if (currentStep > 1) {
-        currentStep--;
-        updateStepper();
-    }
-});
-
-burgerBtn.addEventListener('click', () => sideMenu.classList.add('open'));
-closeMenuBtn.addEventListener('click', () => sideMenu.classList.remove('open'));
+btnNext.addEventListener('click', () => startSystem());
 
 function stopAllSound() {
     [audioLawan, audioBlur, audioTelunjuk, audioCemberut, audioTutupMulut, audioNgangap, audioMetal, audioSarangheyo].forEach(audio => {
@@ -221,6 +186,8 @@ function onHandResults(results) {
         
         const openedFingers = [indexOpen, middleOpen, ringOpen, pinkyOpen].filter(Boolean).length;
 
+        palmOpen = openedFingers === 4;
+
         // Deteksi Sarangheyo (Korean Heart) - jempol & telunjuk bersatu
         const thumbTip = landmarks[4];
         const indexTip = landmarks[8];
@@ -263,6 +230,7 @@ function onHandResults(results) {
     } else {
         handMode = 'normal';
         handPos = null;
+        palmOpen = false;
         handModeCount = 0;
         pendingHandMode = 'normal';
     }
@@ -375,11 +343,20 @@ async function startSystem() {
             videoElement.play();
             isDetecting = true;
             statusText.innerText = "Kamera siap!";
+            showCameraAndGuide();
             runAI();
         };
     } catch (err) {
         statusText.innerText = "Akses kamera ditolak";
     }
+}
+
+// Geser ke kamera kalau panduan pose belum terlihat (header mendorongnya ke bawah)
+function showCameraAndGuide() {
+    const guide = document.getElementById('poseGuide');
+    if (guide.getBoundingClientRect().bottom <= window.innerHeight) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    photoFrame.closest('.booth').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 
 function runAI() {
@@ -506,6 +483,7 @@ function savePhoto(frame, shots) {
         };
 
         photos.push(photoData);
+        poseGuide.photoTaken();
         updatePhotoCount();
         renderAlbum();
 
@@ -837,6 +815,7 @@ const originalCheckCombinedState = checkCombinedState;
 checkCombinedState = function() {
     originalCheckCombinedState();
     checkPhotoTrigger(handMode);
+    if (!isCountingDown) poseGuide.observe(currentMode === 'normal' ? (palmOpen ? 'palm' : null) : currentMode);
 };
 
 // ==================== FITUR CUSTOM WARNA ====================
@@ -873,13 +852,10 @@ function applyButtonColor(colorOrGradient) {
     allButtons.forEach(btn => {
         // Skip theme picker buttons and utility buttons
         if (btn.closest('.theme-modal')) return;
-        if (btn.closest('.frame-picker') || btn.closest('.site-nav')) return;
+        if (btn.closest('.frame-picker') || btn.closest('.site-nav') || btn.closest('.pose-guide')) return;
         if (btn.id === 'themeBtn') return;
-        if (btn.classList.contains('btn-back')) return;
         if (btn.classList.contains('close-album')) return;
-        if (btn.classList.contains('close-menu')) return;
         if (btn.classList.contains('btn-delete')) return;
-        if (btn.classList.contains('burger-btn')) return;
 
         // Add pulse animation
         btn.classList.remove('color-changing');
@@ -959,7 +935,7 @@ applyCustomColor.addEventListener('click', () => {
 resetThemeBtn.addEventListener('click', () => {
     // Clear all button styles
     document.querySelectorAll('button').forEach(btn => {
-        if (btn.closest('.theme-modal') || btn.closest('.frame-picker')) return;
+        if (btn.closest('.theme-modal') || btn.closest('.frame-picker') || btn.closest('.pose-guide')) return;
         btn.style.background = '';
         btn.style.color = '';
     });
