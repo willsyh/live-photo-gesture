@@ -354,12 +354,16 @@ function unlockAudio() {
     });
 }
 
+// AI dan kamera menunggu tirai transisi selesai (lihat page-transition.js)
+const curtainIdle = window.whenCurtainIdle || (() => Promise.resolve());
+
 async function startSystem() {
     onboardingModal.style.display = 'none';
     markOnboardingSeen();
     statusText.innerText = "Meminta izin kamera...";
 
     unlockAudio();
+    await curtainIdle();
 
     try {
         const stream = await navigator.mediaDevices.getUserMedia({ 
@@ -403,7 +407,9 @@ function runAI() {
 
     async function detectFrame() {
         if (!isDetecting) return;
+        await curtainIdle();
         await hands.send({ image: videoElement });
+        await curtainIdle();
         await faceMesh.send({ image: videoElement });
         requestAnimationFrame(detectFrame);
     }

@@ -92,6 +92,13 @@
         }
     }
 
+    // Dipakai halaman untuk menunda kerja berat (misalnya AI gesture) selama tirai
+    // tampil, karena keduanya berebut thread utama dan tirai jadi patah-patah.
+    const idleWaiters = [];
+    window.whenCurtainIdle = () => curtain.classList.contains('is-active')
+        ? new Promise(resolve => idleWaiters.push(resolve))
+        : Promise.resolve();
+
     function moveCloth(target, duration) {
         cancelAnimationFrame(frame);
         const from = progress;
@@ -108,7 +115,10 @@
             progress = from + (target - from) * t;
             drawCloth();
             if (t < 1) frame = requestAnimationFrame(step);
-            else if (target === 0) curtain.classList.remove('is-active');
+            else if (target === 0) {
+                curtain.classList.remove('is-active');
+                idleWaiters.splice(0).forEach(resolve => resolve());
+            }
         };
         frame = requestAnimationFrame(step);
     }
