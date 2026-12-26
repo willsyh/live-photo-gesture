@@ -2183,3 +2183,182 @@ button.color-changing {
 @media (prefers-reduced-motion: reduce) {
     .page-curtain { display: none; }
 }
+
+/* =========================================================
+   Landing page: satu bangunan, tiga bilik (index.html)
+   ========================================================= */
+.landing-page {
+    justify-content: center;
+}
+
+.lp-defs {
+    position: absolute;
+}
+
+.lp-booth {
+    width: 100%;
+    max-width: 1020px;
+}
+
+.lp-sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px 28px;
+    background: var(--card-bg);
+    border: 3px solid var(--ink);
+    border-radius: var(--wobble-sm);
+    box-shadow: inset 0 0 0 5px var(--card-bg), inset 0 0 0 7px var(--ink);
+}
+
+.lp-sign .bulb {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--ink);
+}
+
+/* tiang papan nama */
+.lp-posts {
+    width: min(420px, 60%);
+    height: 22px;
+    margin: 0 auto;
+    border: solid var(--ink);
+    border-width: 0 10px;
+}
+
+.lp-roof {
+    padding: 8px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 14px 8px 0 0 / 8px 14px 0 0;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.lp-bays {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px; /* sekat antar bilik: latar hitam terlihat di celah */
+    overflow: hidden;
+    background: var(--ink);
+    border: 3px solid var(--ink);
+    border-top: 0;
+    border-radius: 0 0 8px 14px / 0 0 14px 8px;
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+.lp-bay {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.lp-door {
+    display: block;
+    width: 100%;
+    background: var(--paper-dark);
+    border-bottom: 3px solid var(--ink);
+}
+
+.lp-ink {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* lengan & jari: garis tebal hitam ditimpa garis putih yang lebih tipis */
+.lp-limb-line { stroke-width: 40; }
+.lp-limb { stroke: #fff; stroke-width: 32; }
+.lp-finger-line { stroke-width: 30; }
+.lp-finger { stroke: #fff; stroke-width: 22; }
+
+.lp-curtain {
+    transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.lp-bay:hover .lp-curtain,
+.lp-bay:focus-visible .lp-curtain {
+    transform: scaleX(0.45);
+}
+
+.lp-bay-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 18px 20px;
+    text-align: center;
+}
+
+.lp-bay-name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.lp-bay-desc {
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+}
+
+.lp-enter {
+    margin-top: auto;
+    padding: 7px 26px;
+    background: var(--card-bg);
+    border: 2.5px solid var(--ink);
+    border-radius: var(--wobble-sm);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    transform: translateY(6px);
+    transition: background 0.2s;
+}
+
+.lp-bay:hover .lp-enter,
+.lp-bay:focus-visible .lp-enter {
+    background: var(--highlight);
+}
+
+.lp-bay:active .lp-enter {
+    transform: translate(2px, 8px);
+    box-shadow: var(--shadow-press);
+}
+
+.lp-bay:focus-visible {
+    outline: 3px dashed var(--ink);
+    outline-offset: -9px;
+}
+
+.landing-page .footer {
+    margin-top: 18px;
+    padding: 12px;
+}
+
+/* HP: bilik ditumpuk, gambar di kiri dan tulisan di kanan */
+@media (max-width: 720px) {
+    .lp-sign { gap: 12px; padding: 12px 18px; }
+    .lp-sign h1 { font-size: clamp(1.35rem, 7vw, 2.4rem); letter-spacing: 1px; }
+    .lp-roof { font-size: 1.25rem; }
+    .lp-bays { grid-template-columns: 1fr; }
+    .lp-bay { flex-direction: row; }
+    .lp-door { flex: none; width: 44%; max-width: 220px; border-bottom: 0; border-right: 3px solid var(--ink); }
+    .lp-bay-text { align-items: flex-start; justify-content: center; padding: 12px 14px; text-align: left; }
+    .lp-bay-name { font-size: 1.25rem; }
+    .lp-enter { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-curtain { transition: none; }
+}

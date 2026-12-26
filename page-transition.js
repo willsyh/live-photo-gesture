@@ -134,7 +134,7 @@
     }
 
     function leaveTo(link) {
-        const label = link.textContent.trim();
+        const label = link.dataset.label || link.textContent.trim();
         leaving = true;
         sign.textContent = label;
         curtain.classList.add('is-closed');
@@ -173,7 +173,7 @@
     });
 
     document.addEventListener('click', e => {
-        const link = e.target.closest('.site-nav-link');
+        const link = e.target.closest('.site-nav-link, .lp-bay');
         if (!link || e.defaultPrevented || e.button !== 0) return;
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // buka di tab baru
         if (link.getAttribute('aria-current') === 'page' || reducedMotion.matches) return;

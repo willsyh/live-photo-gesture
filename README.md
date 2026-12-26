@@ -14,7 +14,7 @@ Pose ✋, kepal ✊, hitung mundur 3-2-1, *cekrek!* Pilih bingkai, atur tata let
 ![MediaPipe](https://img.shields.io/badge/Google_MediaPipe-0097A7?style=flat-square&logo=google&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-<img src="screenshots/home.jpg" alt="Halaman utama Live Photo Gesture" width="720">
+<img src="screenshots/home.jpg" alt="Halaman Photobooth Gesture" width="720">
 
 </div>
 
@@ -169,7 +169,8 @@ const CONFIG = {
 
 ```
 live-photo-gesture/
-├── index.html          # Photobooth Gesture
+├── index.html          # landing page: pilih salah satu dari tiga mode
+├── gesture.html        # Photobooth Gesture
 ├── script.js           # deteksi gesture, kamera, album, pemilih bingkai
 ├── frames.js           # tema, tata letak, template & cara menggambar bingkai
 ├── page-transition.js  # animasi tirai saat pindah halaman
