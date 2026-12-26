@@ -2131,3 +2131,79 @@ button.color-changing {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   Transisi antar halaman: tirai photobooth (page-transition.js)
+   ========================================================= */
+.page-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.52s;
+}
+
+.page-curtain.is-closed {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.page-curtain-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    /* lipatan kain */
+    background: repeating-linear-gradient(90deg,
+        #a82121 0 14px, #c62f2f 14px 34px, #dc4a45 34px 42px, #c62f2f 42px 56px);
+    transition: transform 0.52s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.page-curtain-left {
+    left: 0;
+    border-right: 3px solid var(--ink);
+    transform: translateX(-101%);
+}
+
+.page-curtain-right {
+    right: 0;
+    border-left: 3px solid var(--ink);
+    transform: translateX(101%);
+}
+
+.page-curtain.is-closed .page-curtain-panel {
+    transform: none;
+}
+
+.page-curtain-sign {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 40px);
+    padding: 12px 26px;
+    background: var(--card-bg);
+    border: 3px solid var(--ink);
+    border-radius: var(--wobble-sm);
+    box-shadow: 6px 6px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.page-curtain.is-closed .page-curtain-sign {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-2deg);
+    transition: opacity 0.2s ease 0.28s, transform 0.24s ease-out 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-curtain { display: none; }
+}

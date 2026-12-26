@@ -172,6 +172,7 @@ live-photo-gesture/
 ├── index.html          # Photobooth Gesture
 ├── script.js           # deteksi gesture, kamera, album, pemilih bingkai
 ├── frames.js           # tema, tata letak, template & cara menggambar bingkai
+├── page-transition.js  # animasi tirai saat pindah halaman
 ├── idol.html           # Foto Bareng Idol
 ├── idol-booth.js       # logika & desain strip Foto Bareng Idol
 ├── idols.js            # daftar grup & member idol
