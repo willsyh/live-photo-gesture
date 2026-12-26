@@ -1,20 +1,22 @@
 # Screenshots
 
-Letakkan file screenshot di sini dengan nama-nama berikut:
+Gambar yang dipakai di README utama:
 
-1. **preview.png** - Screenshot utama (tampilan awal dengan kamera aktif)
-2. **home.png** - Halaman utama
-3. **gesture.png** - Saat mendeteksi gesture
-4. **album.png** - Tampilan album foto
-5. **theme.png** - Modal customisasi warna
+| File | Isinya |
+|---|---|
+| `home.jpg` | Beranda (tiga bilik bertirai) |
+| `gesture.jpg` | Photobooth Gesture: kamera, pemandu pose, dan pilihan bingkai di samping |
+| `frames.jpg` | Contoh tema, tata letak, dan template bingkai |
+| `idol-groups.jpg` | Foto Bareng Idol: pilih grup (tab K-Pop / J-Pop) |
+| `idol-booth.jpg` | Foto Bareng Idol: pratinjau strip & pengaturan |
+| `idol-strips.jpg` | Contoh desain strip idol (Hijau, Film 35mm, Majalah, Blush, Kertas Kusut, Lavender) |
+| `idol-strips-2.jpg` | Contoh desain strip idol (Magic School, Galaxy, Fan Week, Little House, Night Diary) |
+| `ldr-lobby.jpg` | Foto LDR: buat room atau gabung |
+| `ldr-booth.jpg` | Foto LDR: strip berdua & pengaturan room |
 
-## Cara Ambil Screenshot
-1. Buka website di browser
-2. Tekan `F12` untuk buka DevTools
-3. Toggle device toolbar (Ctrl+Shift+M) untuk mode mobile
-4. Screenshot dengan `Ctrl+Shift+S` atau klik kanan → Screenshot
+`preview.png` tidak dipakai lagi di README.
 
-## Format yang Disarankan
-- Ukuran: 1280x720 atau 750x1334 (mobile)
-- Format: PNG atau JPG
-- Kualitas: Tinggi
+## Cara ambil screenshot
+1. Buka website lewat server lokal atau situs Vercel, dengan lebar jendela 1280px
+2. Tekan `F12`, lalu `Ctrl+Shift+P` dan ketik **Capture full size screenshot** (untuk satu halaman penuh) atau **Capture screenshot** (yang terlihat saja)
+3. Simpan sebagai JPG dengan nama sesuai tabel di atas supaya README tidak perlu diubah
