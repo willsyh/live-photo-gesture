@@ -4,6 +4,9 @@
 
 const $ = id => document.getElementById(id);
 
+// Tandai sesi ini supaya popup awal di Photobooth Gesture tidak muncul lagi.
+try { sessionStorage.setItem('onboardingSeen', '1'); } catch (e) { /* sessionStorage tidak tersedia */ }
+
 // ---------- Pilihan ----------
 const STRIP_STYLES = [
     { id: 'green', name: 'Hijau', bg: '#2f8a55', text: '#ffffff', outline: '#123d26', sub: '#d7f5e2', deco: 'squiggle' },

@@ -185,7 +185,7 @@ Ini adalah **proyek fan-made non-komersial**. Foto member dan logo grup idol ada
 <div align="center">
 
 Dibuat dengan ☕ oleh **Will**
-[GitHub @willsyh](https://github.com/willsyh) · [Instagram @willsyah_](https://www.instagram.com/willsyh_)
+[GitHub @willsyh](https://github.com/willsyh) · [Instagram @willsyah_](https://www.instagram.com/willsyah_)
 
 Kalau suka, kasih ⭐ ya!
 

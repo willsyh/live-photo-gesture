@@ -332,13 +332,34 @@ function onFaceResults(results) {
     checkCombinedState();
 }
 
-async function startSystem() {
-    onboardingModal.style.display = 'none';
-    statusText.innerText = "Meminta izin kamera...";
+const ONBOARDING_KEY = 'onboardingSeen';
 
+function hasSeenOnboarding() {
+    try {
+        return sessionStorage.getItem(ONBOARDING_KEY) === '1';
+    } catch (e) {
+        return false;
+    }
+}
+
+function markOnboardingSeen() {
+    try {
+        sessionStorage.setItem(ONBOARDING_KEY, '1');
+    } catch (e) { /* sessionStorage tidak tersedia */ }
+}
+
+function unlockAudio() {
     [audioLawan, audioBlur, audioTelunjuk, audioCemberut, audioTutupMulut, audioNgangap, audioMetal, audioSarangheyo].forEach(audio => {
         audio.play().then(() => audio.pause()).catch(() => {});
     });
+}
+
+async function startSystem() {
+    onboardingModal.style.display = 'none';
+    markOnboardingSeen();
+    statusText.innerText = "Meminta izin kamera...";
+
+    unlockAudio();
 
     try {
         const stream = await navigator.mediaDevices.getUserMedia({ 
@@ -944,3 +965,16 @@ resetThemeBtn.addEventListener('click', () => {
 
 // Load theme on page load
 loadTheme();
+
+// Popup awal cukup sekali per sesi: kalau sudah pernah dilihat (atau datang dari
+// halaman Foto Bareng Idol), langsung nyalakan kamera.
+if (hasSeenOnboarding()) {
+    startSystem();
+    // Tanpa klik tombol "Mulai Kamera", browser bisa memblokir audio.
+    // Buka kuncinya di interaksi pertama.
+    const unlockOnce = () => {
+        unlockAudio();
+        ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.removeEventListener(ev, unlockOnce));
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, unlockOnce));
+}
