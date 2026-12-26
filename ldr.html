@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foto LDR · LIVE PHOTO GESTURE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Patrick+Hand&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="ldr-page">
+
+    <header>
+        <p class="tagline">~ beda kota, satu frame ~</p>
+        <h1>FOTO LDR</h1>
+        <svg class="title-underline" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 9 C 50 3, 90 12, 140 7 S 240 3, 297 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <nav class="site-nav" aria-label="Menu utama">
+            <a href="index.html" class="site-nav-link">Photobooth Gesture</a>
+            <a href="idol.html" class="site-nav-link">Foto Bareng Idol</a>
+            <a href="ldr.html" class="site-nav-link" aria-current="page">Foto LDR</a>
+        </nav>
+    </header>
+
+    <!-- Lobby: buat room atau gabung -->
+    <section id="ldrLobby" class="ldr-lobby" aria-labelledby="ldrLobbyTitle">
+        <h2 id="ldrLobbyTitle" class="ib-step-title ldr-lobby-title">Foto bareng walau jauh</h2>
+        <ol class="ldr-how">
+            <li><strong>1</strong> Satu orang buat room</li>
+            <li><strong>2</strong> Kirim link ke pasangan</li>
+            <li><strong>3</strong> Pose bareng, cekrek!</li>
+        </ol>
+
+        <div class="ldr-name-row">
+            <label class="ib-label" for="ldrNameInput">Nama kamu (muncul di foto)</label>
+            <input id="ldrNameInput" class="ib-input" type="text" maxlength="12" placeholder="Boleh dikosongkan" autocomplete="nickname">
+        </div>
+
+        <div class="ldr-lobby-grid">
+            <div id="ldrCreateCard" class="ib-step ldr-card">
+                <p class="ib-step-num">MULAI DI SINI</p>
+                <h3 class="ib-step-title">Buat room</h3>
+                <p class="ib-hint">Kamu dapat kode dan link untuk dikirim ke pasangan. Buka halaman ini bareng-bareng di waktu yang sama, ya.</p>
+                <div class="ib-shoot-actions">
+                    <button type="button" id="ldrCreateBtn" class="ib-btn ib-btn-primary">Buat room</button>
+                </div>
+            </div>
+
+            <div id="ldrJoinCard" class="ib-step ldr-card">
+                <p class="ib-step-num">PUNYA KODE?</p>
+                <h3 id="ldrJoinTitle" class="ib-step-title">Gabung room</h3>
+                <p id="ldrJoinText" class="ib-hint">Masukkan kode dari pasanganmu.</p>
+                <label class="ib-label" for="ldrCodeInput">Kode room</label>
+                <input id="ldrCodeInput" class="ib-input ldr-code-input" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <div class="ib-shoot-actions">
+                    <button type="button" id="ldrJoinBtn" class="ib-btn">Gabung</button>
+                </div>
+            </div>
+        </div>
+
+        <p id="ldrLobbyStatus" class="ldr-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <main id="ldrMain" class="ib-layout" hidden>
+        <!-- Pratinjau strip (kiri) -->
+        <aside class="ib-preview-col">
+            <div class="ib-preview-card">
+                <canvas id="ldrPreview" class="ib-preview" role="img" aria-label="Pratinjau strip foto berdua"></canvas>
+            </div>
+            <p id="ldrCameraStatus" class="ib-camera-status">Pembuat room selalu di kiri, yang gabung di kanan.</p>
+        </aside>
+
+        <section class="ib-controls">
+            <!-- Room -->
+            <div class="ib-step ldr-room">
+                <div class="ldr-room-head">
+                    <div>
+                        <p class="ib-step-num">ROOM</p>
+                        <p id="ldrRoomCode" class="ldr-code">------</p>
+                    </div>
+                    <span id="ldrStatusPill" class="ldr-pill" data-state="waiting">Menunggu pasangan</span>
+                </div>
+                <p id="ldrRoomHint" class="ib-hint" role="status" aria-live="polite"></p>
+
+                <div id="ldrInviteBox" class="ldr-invite">
+                    <label class="ib-label" for="ldrLinkInput">Link undangan</label>
+                    <input id="ldrLinkInput" class="ib-input ldr-link-input" type="text" readonly>
+                </div>
+
+                <div class="ib-chips ldr-room-actions">
+                    <button type="button" id="ldrCopyBtn" class="ib-chip">Salin link</button>
+                    <button type="button" id="ldrShareLinkBtn" class="ib-chip">Kirim link</button>
+                    <button type="button" id="ldrReconnectBtn" class="ib-chip" hidden>Sambung lagi</button>
+                    <button type="button" id="ldrMicBtn" class="ib-chip" aria-pressed="true" hidden>Mic nyala</button>
+                    <button type="button" id="ldrLeaveBtn" class="ib-chip ib-chip-ghost">Keluar room</button>
+                </div>
+            </div>
+
+            <!-- 01 Bingkai -->
+            <div class="ib-step">
+                <p class="ib-step-num">01</p>
+                <h2 class="ib-step-title">Pilih bingkai</h2>
+                <p class="ib-hint">Pilihan bingkai ikut berubah di layar pasanganmu.</p>
+
+                <p class="ib-label">Warna strip</p>
+                <div id="ldrStyleList" class="ib-chips" role="radiogroup" aria-label="Warna strip"></div>
+
+                <p class="ib-label">Jumlah foto</p>
+                <div id="ldrCountList" class="ib-chips" role="radiogroup" aria-label="Jumlah foto"></div>
+
+                <label class="ib-label" for="ldrBoothNameInput">Nama kamu</label>
+                <input id="ldrBoothNameInput" class="ib-input" type="text" maxlength="12" placeholder="Boleh dikosongkan" autocomplete="nickname">
+
+                <label class="ib-label" for="ldrTitleInput">Tulisan di bawah</label>
+                <input id="ldrTitleInput" class="ib-input" type="text" maxlength="18" placeholder="Otomatis (nama kalian)">
+            </div>
+
+            <!-- 02 Foto -->
+            <div class="ib-step">
+                <p class="ib-step-num">02</p>
+                <h2 class="ib-step-title">Ambil foto</h2>
+
+                <div id="ldrShotTabs" class="ib-shot-tabs" role="tablist" aria-label="Pilih shot"></div>
+                <p id="ldrNextUp" class="ib-next-up"></p>
+
+                <p class="ib-label">Filter</p>
+                <div id="ldrFilterList" class="ib-chips" role="radiogroup" aria-label="Filter"></div>
+
+                <div class="ib-shoot-actions">
+                    <button type="button" id="ldrShootBtn" class="ib-btn ib-btn-primary" disabled>Ambil shot 1</button>
+                    <button type="button" id="ldrAutoBtn" class="ib-btn" disabled>Foto semua otomatis</button>
+                </div>
+                <p id="ldrShootHint" class="ib-hint">Siapa pun yang tekan, hitung mundurnya muncul di layar kalian berdua. Bisa juga pakai tombol <kbd>Spasi</kbd>.</p>
+            </div>
+
+            <!-- 03 Simpan -->
+            <div class="ib-step">
+                <p class="ib-step-num">03</p>
+                <h2 class="ib-step-title">Simpan strip</h2>
+                <p id="ldrSaveHint" class="ib-hint">Ambil semua shot dulu, lalu simpan stripnya.</p>
+                <div class="ib-shoot-actions">
+                    <button type="button" id="ldrDownloadBtn" class="ib-btn ib-btn-primary" disabled>Download</button>
+                    <button type="button" id="ldrShareBtn" class="ib-btn" disabled>Share</button>
+                </div>
+                <div class="ib-chips">
+                    <button type="button" id="ldrResetBtn" class="ib-chip">Mulai ulang</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Video kamera sendiri & pasangan (tidak ditampilkan; gambarnya dipakai di pratinjau).
+         Video pasangan tidak di-mute supaya suaranya terdengar. -->
+    <video id="ldrLocalVideo" class="ib-video" autoplay playsinline muted></video>
+    <video id="ldrRemoteVideo" class="ib-video" autoplay playsinline></video>
+
+    <div id="countdownOverlay" class="countdown-overlay" style="display: none;">
+        <div id="countdownLabel" class="countdown-label"></div>
+        <div id="countdownNumber" class="countdown-number">3</div>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-credit">
+            <span>made by will</span>
+            <a class="footer-ig" href="https://www.instagram.com/willsyah_" target="_blank" rel="noopener noreferrer" aria-label="Instagram willsyah_" title="@willsyah_">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+                </svg>
+            </a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" crossorigin="anonymous"></script>
+    <script src="ldr-booth.js"></script>
+</body>
+</html>

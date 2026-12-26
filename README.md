@@ -2,7 +2,7 @@
 
 # 📸 Live Photo Gesture
 
-**Photobooth online yang bisa dikendalikan pakai gerakan tangan, plus mode foto bareng idol K-pop.**
+**Photobooth online yang bisa dikendalikan pakai gerakan tangan, plus mode foto bareng idol K-pop dan foto bareng pasangan LDR.**
 
 Pose ✋, kepal ✊, hitung mundur 3-2-1, *cekrek!* Pilih bingkai, atur tata letak, lalu download atau share hasilnya.
 
@@ -26,6 +26,7 @@ Pose ✋, kepal ✊, hitung mundur 3-2-1, *cekrek!* Pilih bingkai, atur tata let
 |---|---|---|
 | 🖐️ | **Photobooth Gesture** | Kamera membaca gerakan tangan & ekspresi wajah, efek dan suara berubah sesuai pose, foto diambil cukup dengan gesture. |
 | 💜 | **Foto Bareng Idol** | Bikin photo strip bareng member idol favorit. Atur member & pose tiap foto, pilih desain strip, langsung download. |
+| 💞 | **Foto LDR** | Foto bareng orang yang jauh. Satu orang buat room, kirim link, lalu kalian berdua masuk ke strip yang sama secara live. |
 
 ---
 
@@ -98,6 +99,23 @@ Hijau · Biru · Hitam · Film · Pink · Krem · **Film 35mm** · **Majalah** �
 
 ---
 
+## 💞 Foto LDR
+
+Buat yang lagi LDR: foto bareng walau beda kota. Tiap kotak di strip dibagi dua, pembuat room di kiri dan yang gabung di kanan.
+
+1. Satu orang tekan **Buat room**, lalu kirim link atau kode 6 huruf ke pasangannya
+2. Pasangan buka link itu dan tekan **Gabung**. Video (dan suara, kalau mic diizinkan) langsung tersambung
+3. Siapa pun boleh menekan **Ambil shot**: hitung mundur 3-2-1 muncul di dua layar sekaligus
+4. Pilihan warna strip, jumlah foto, filter, dan tulisan ikut berubah di layar pasangan
+5. Setelah semua shot terisi, dua-duanya bisa download strip yang sama
+
+Tiap orang memotret kameranya sendiri lalu mengirim fotonya ke pasangan, jadi hasilnya tetap tajam walau video call-nya sedang patah-patah.
+
+> [!NOTE]
+> Koneksinya pakai [PeerJS](https://peerjs.com) (WebRTC) dengan server penghubung gratis milik PeerJS, jadi tidak perlu backend sendiri. Foto dan video dikirim langsung antar-browser, tidak disimpan di server mana pun. Di jaringan yang ketat (Wi-Fi kantor/kampus, VPN) video kadang tidak bisa tersambung; ganti jaringan biasanya beres.
+
+---
+
 ## 🚀 Jalankan di komputer sendiri
 
 ```bash
@@ -157,6 +175,8 @@ live-photo-gesture/
 ├── idol.html           # Foto Bareng Idol
 ├── idol-booth.js       # logika & desain strip Foto Bareng Idol
 ├── idols.js            # daftar grup & member idol
+├── ldr.html            # Foto LDR
+├── ldr-booth.js        # koneksi PeerJS & strip Foto LDR
 ├── style.css           # semua tampilan (gaya sketsa)
 ├── frames/             # gambar template bingkai
 ├── idols/              # foto member & logo grup (PNG transparan)
@@ -172,6 +192,7 @@ live-photo-gesture/
 - **HTML, CSS, JavaScript murni**: tanpa framework dan tanpa build step
 - **[Google MediaPipe](https://developers.google.com/mediapipe)**: Hands (21 titik tangan) & Face Mesh (468 titik wajah)
 - **Canvas API**: semua bingkai, strip, dan filter digambar langsung di browser
+- **[PeerJS](https://peerjs.com) / WebRTC**: video call & kirim foto antar-browser di Foto LDR
 - **Supabase Storage** (opsional) & **Vercel** untuk hosting
 
 ---

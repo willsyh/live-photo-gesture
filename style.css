@@ -1693,7 +1693,8 @@ button.color-changing {
 }
 
 /* hitung mundur di halaman idol tidak menutupi pratinjau */
-.idol-page .countdown-overlay {
+.idol-page .countdown-overlay,
+.ldr-page .countdown-overlay {
     background: transparent;
     backdrop-filter: none;
     pointer-events: none;
@@ -1921,4 +1922,172 @@ button.color-changing {
     background: var(--paper);
     border: 2px dashed var(--ink);
     border-radius: var(--wobble-sm);
+}
+
+/* =========================================================
+   Halaman Foto LDR
+   ========================================================= */
+.ldr-page [hidden] {
+    display: none !important;
+}
+
+.ldr-lobby {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.ldr-lobby-title {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.ldr-how {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+}
+
+.ldr-how strong {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-right: 6px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 50%;
+}
+
+.ldr-name-row {
+    width: 100%;
+    max-width: 320px;
+}
+
+.ldr-name-row .ib-label {
+    margin-top: 0;
+}
+
+.ldr-lobby-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* datang lewat link undangan: kartu Gabung pindah ke depan */
+.ldr-card.is-invited {
+    order: -1;
+    background: var(--highlight);
+}
+
+.ldr-code-input {
+    max-width: 220px;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.ldr-code-input::placeholder {
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+.ldr-status {
+    min-height: 1.5em;
+    max-width: 560px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+}
+
+.ldr-status.is-error {
+    color: #b91c1c;
+}
+
+.ldr-room-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ldr-code {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    line-height: 1.1;
+}
+
+.ldr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 2px solid var(--ink);
+    border-radius: var(--wobble-sm);
+    background: var(--highlight);
+}
+
+.ldr-pill::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ca8a04;
+}
+
+.ldr-pill[data-state="connected"] {
+    background: #bbf7d0;
+}
+
+.ldr-pill[data-state="connected"]::before {
+    background: #15803d;
+}
+
+.ldr-pill[data-state="lost"] {
+    background: #fecaca;
+}
+
+.ldr-pill[data-state="lost"]::before {
+    background: #b91c1c;
+}
+
+.ldr-room .ib-hint:empty {
+    display: none;
+}
+
+.ldr-link-input {
+    max-width: 100%;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.ldr-room-actions {
+    margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+    .ldr-lobby-grid {
+        grid-template-columns: 1fr;
+    }
 }
